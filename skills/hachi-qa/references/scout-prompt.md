@@ -23,6 +23,9 @@ SURFACES
   change: new | modified | removed
   consumers: [<"repo → feature", e.g. "admin-web → Order detail page", "hachi-cli → `hachi import` command">] | unknown
   why-consumers-unknown: <only when consumers is unknown, e.g. "public endpoint, callers live outside this repo">
+  user-visible-effects: [<"repo → feature: what a user would notice", e.g. "admin-web → Orders dashboard: new order appears", "email → order confirmation is sent">] | no functional surface
 ```
+
+`user-visible-effects` matters most for technical surfaces (`infra`, `shared`, a DB schema, a message/event such as a Kafka topic, a queue, a cache): trace each one to the screens, commands, or notifications a user would see change because of it. Write `no functional surface` when nothing a user sees depends on it.
 
 Rules for the report: describe each surface the way a user or API client would name it. Keep it free of code snippets, file contents, function or variable names, and descriptions of how the change was implemented. Every changed behaviour must land on at least one surface; when a change has no outside surface (pure refactor, internal logging), list it under a final `NO-SURFACE` heading as one line each, in user-facing terms.

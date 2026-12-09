@@ -4,7 +4,7 @@ Claude Code skills.
 
 | Skill | Version | What it does |
 |---|---|---|
-| [`hachi-qa`](skills/hachi-qa/README.md) | 1.0.0-beta.3 | Prove an implementation works: tests it blind against its spec (OpenSpec or other requirements) through the web UI, API, or CLI, and writes a QA report to `qa-reports/`. |
+| [`hachi-qa`](skills/hachi-qa/README.md) | 1.0.0-beta.5 | Prove an implementation works: tests it blind against its spec (OpenSpec or other requirements) through the web UI, API, or CLI, and writes a QA report to `qa-reports/`. |
 
 ## Install
 
